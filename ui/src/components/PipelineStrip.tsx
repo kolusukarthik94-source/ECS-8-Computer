@@ -36,8 +36,8 @@ export function PipelineStrip({ kind, ready, cycle, total }: Props) {
             >
               <stage.icon className={`h-4 w-4 shrink-0 ${skipped ? 'text-white/30' : stage.color}`} />
               <div className="min-w-0">
-                <div className="truncate text-[12px] font-semibold text-white/85">{stage.label}</div>
-                <div className="truncate text-[10px] text-white/35">{stage.hint}</div>
+                <div className="truncate text-[12px] font-semibold text-white/90">{stage.label}</div>
+                <div className="truncate text-[10px] text-white/45">{stage.hint}</div>
               </div>
               {active && (
                 <div className="live-dot ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
@@ -50,7 +50,7 @@ export function PipelineStrip({ kind, ready, cycle, total }: Props) {
         )
       })}
       {ready && total > 0 && (
-        <div className="ml-auto hidden shrink-0 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] text-white/45 xl:block">
+        <div className="ml-auto hidden shrink-0 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] text-white/55 xl:block">
           {Math.round((cycle / total) * 100)}%
         </div>
       )}

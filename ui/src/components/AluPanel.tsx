@@ -31,7 +31,7 @@ export function AluPanel({ snapshot }: Props) {
       <div className="mb-3 flex items-center justify-between">
         <span className="section-label">Datapath · ALU · Control</span>
         {snapshot && (
-          <span className="font-mono text-[10px] text-white/30">0x{hex(snapshot.instr, 4)}</span>
+          <span className="font-mono text-[10px] tabular text-white/40">0x{hex(snapshot.instr, 4)}</span>
         )}
       </div>
 
@@ -41,13 +41,13 @@ export function AluPanel({ snapshot }: Props) {
             <div className="mnemonic truncate font-mono text-lg font-semibold">
               {snapshot ? snapshot.mnemonic : '—'}
             </div>
-            <div className="mt-0.5 font-mono text-[10px] text-white/35">
+            <div className="mt-0.5 font-mono text-[10px] tabular text-white/45">
               {snapshot ? snapshot.instr.toString(2).padStart(16, '0') : 'waiting for execution'}
             </div>
           </div>
           <div className="shrink-0 text-right">
-            <div className="text-[10px] uppercase tracking-wider text-white/30">ALU result</div>
-            <div className="font-mono text-xl font-bold text-cyan-300 text-glow">
+            <div className="text-[10px] uppercase tracking-wider text-white/40">ALU result</div>
+            <div className="font-mono text-xl font-bold tabular text-cyan-300 text-glow">
               {snapshot ? snapshot.alu_result : '—'}
             </div>
           </div>
@@ -57,7 +57,7 @@ export function AluPanel({ snapshot }: Props) {
       <div className="mt-3 flex items-center gap-2">
         <Flag label="ZERO" on={!!snapshot?.zero} />
         <Flag label="SIGN" on={!!snapshot?.sign} />
-        <div className="ml-auto font-mono text-[10px] text-white/35">
+        <div className="ml-auto font-mono text-[10px] tabular text-white/45">
           ALUOp:{' '}
           <span className="text-amber-300">
             {snapshot ? ALU_NAMES[snapshot.control.ALUOp] : '—'}
@@ -66,7 +66,7 @@ export function AluPanel({ snapshot }: Props) {
       </div>
 
       <div className="mt-3">
-        <div className="mb-1.5 text-[10px] uppercase tracking-wider text-white/30">Control signals</div>
+        <div className="mb-1.5 text-[10px] uppercase tracking-wider text-white/40">Control signals</div>
         <div className="grid grid-cols-4 gap-1.5">
           {signals.map(({ key, label }) => {
             const raw = control ? control[key] : 0

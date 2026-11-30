@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from 'lucide-react'
+import { ChevronLeft, ChevronRight, FastForward, Pause, Play, RotateCcw } from 'lucide-react'
 
 const SPEEDS = [0.5, 1, 2, 4]
 
@@ -57,9 +57,9 @@ export function Timeline({
     <div className="card p-4">
       <div className="mb-3 flex items-center justify-between">
         <span className="section-label">Cycle Timeline</span>
-        <span className="font-mono text-[11px] text-white/45">
+        <span className="font-mono text-[11px] tabular text-white/55">
           cycle <span className="text-cyan-300">{total === 0 ? 0 : index + 1}</span>
-          <span className="text-white/20"> / </span>
+          <span className="text-white/25"> / </span>
           {total}
         </span>
       </div>
@@ -108,13 +108,20 @@ export function Timeline({
           >
             <ChevronRight className="h-4 w-4" />
           </IconButton>
+          <IconButton
+            label="Jump to final cycle"
+            onClick={() => onIndex(max)}
+            disabled={disabled || index >= max}
+          >
+            <FastForward className="h-4 w-4" />
+          </IconButton>
           <IconButton label="Reset" onClick={onReset} disabled={disabled}>
             <RotateCcw className="h-4 w-4" />
           </IconButton>
         </div>
 
         <div className="flex items-center gap-1">
-          <span className="mr-1 text-[10px] uppercase tracking-wider text-white/30">speed</span>
+          <span className="mr-1 text-[10px] uppercase tracking-wider text-white/40">speed</span>
           {SPEEDS.map((s) => (
             <button
               key={s}

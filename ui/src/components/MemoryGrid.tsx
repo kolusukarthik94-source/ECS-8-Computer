@@ -61,14 +61,19 @@ export function MemoryGrid({ memory, written, pc }: Props) {
     <div className="card flex h-full flex-col p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <span className="section-label">Unified Memory</span>
-        <span className="font-mono text-[10px] text-white/35">
+        <span className="font-mono text-[10px] tabular text-white/45">
           {hovered !== null
             ? `0x${hex(hovered)} · ${memory[hovered]} (0x${hex(memory[hovered])}) · ${hoveredRegion}`
-            : '256 bytes · 16×16'}
+            : 'hover a byte to inspect'}
         </span>
       </div>
 
-      <div className="mem-grid" onMouseLeave={() => setHovered(null)}>
+      <div
+        className="mem-grid"
+        onMouseLeave={() => setHovered(null)}
+        role="img"
+        aria-label="16 by 16 memory map showing program, data, and stack regions"
+      >
         <div className="mem-label" aria-hidden />
         {cols.map((c) => (
           <div key={`c${c}`} className="mem-label" aria-hidden>
@@ -117,27 +122,27 @@ export function MemoryGrid({ memory, written, pc }: Props) {
             className="legend-swatch"
             style={{ background: 'linear-gradient(120deg, #38bdf8, #34d399, #a78bfa, #fb7185)' }}
           />
-          <span className="text-[10px] text-white/45">Program</span>
-          <span className="font-mono text-[9px] text-white/25">0x00–0x3F</span>
+          <span className="text-[10px] text-white/55">Program</span>
+          <span className="font-mono text-[9px] text-white/35">0x00–0x3F</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="legend-swatch" style={{ background: 'linear-gradient(120deg, #a78bfa, #f472b6)' }} />
-          <span className="text-[10px] text-white/45">Data</span>
-          <span className="font-mono text-[9px] text-white/25">0x40–0x7F</span>
+          <span className="text-[10px] text-white/55">Data</span>
+          <span className="font-mono text-[9px] text-white/35">0x40–0x7F</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="legend-swatch" style={{ background: 'linear-gradient(120deg, #fbbf24, #fb7185)' }} />
-          <span className="text-[10px] text-white/45">Stack / IO</span>
-          <span className="font-mono text-[9px] text-white/25">0x80–0xFF</span>
+          <span className="text-[10px] text-white/55">Stack / IO</span>
+          <span className="font-mono text-[9px] text-white/35">0x80–0xFF</span>
         </div>
         <div className="ml-auto flex items-center gap-3">
           <div className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-[3px] border border-cyan-300/80 shadow-[0_0_8px_rgba(34,211,238,.8)]" />
-            <span className="text-[10px] text-white/35">PC</span>
+            <span className="text-[10px] text-white/45">PC</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80 shadow-[0_0_8px_rgba(52,211,153,.8)]" />
-            <span className="text-[10px] text-white/35">write</span>
+            <span className="text-[10px] text-white/45">write</span>
           </div>
         </div>
       </div>

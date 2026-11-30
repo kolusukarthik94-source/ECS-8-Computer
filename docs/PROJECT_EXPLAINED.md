@@ -291,7 +291,7 @@ python3 tests/test_assembler.py
 
 ## 6. The Viva Walkthrough (What to Say)
 
-From your `VIVA_SCRIPT.md`, the demo flow is:
+From your `VIVA_GUIDE.md`, the demo flow is:
 
 1. **Open with the headline**: "I built a complete 8-bit computer from Boolean gates up to a stack VM."
 

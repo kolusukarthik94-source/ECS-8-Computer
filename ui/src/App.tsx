@@ -81,6 +81,48 @@ export default function App() {
     return () => window.clearInterval(id)
   }, [playing, speed, data])
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (playgroundOpen || !data) return
+      const target = e.target as HTMLElement | null
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.tagName === 'BUTTON' ||
+          target.tagName === 'A' ||
+          target.isContentEditable)
+      ) {
+        return
+      }
+
+      const max = data.snapshots.length - 1
+      if (max < 0) return
+
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        setPlaying(false)
+        setIndex((i) => Math.max(0, Math.min(i, max) - 1))
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        setPlaying(false)
+        setIndex((i) => Math.min(max, Math.min(i, max) + 1))
+      } else if (e.key === ' ') {
+        e.preventDefault()
+        if (!playing && index >= max) {
+          setIndex(0)
+          setPlaying(true)
+        } else {
+          setPlaying((p) => !p)
+        }
+      }
+    }
+
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [data, playgroundOpen, playing, index])
+
   const snapshots = data?.snapshots ?? []
   const total = snapshots.length
   const safeIndex = total > 0 ? Math.min(index, total - 1) : 0
@@ -171,8 +213,15 @@ export default function App() {
           </div>
         </main>
 
-        <footer className="mx-auto max-w-[1560px] px-4 pb-8 pt-1 text-center text-[10px] text-white/25 lg:px-8">
-          ECS-8 · 8-bit single-cycle computer · VM → Assembly → Machine code → CPU · React + FastAPI + Tailwind
+        <footer className="mx-auto flex max-w-[1560px] flex-wrap items-center justify-between gap-2 px-4 pb-8 pt-1 text-[10px] text-white/35 lg:px-8">
+          <span>ECS-8 · VM → ASM → HEX → CPU</span>
+          <span className="flex items-center gap-1.5">
+            <kbd className="kbd">←</kbd>
+            <kbd className="kbd">→</kbd>
+            <span className="mr-2">step</span>
+            <kbd className="kbd">space</kbd>
+            <span>play / pause</span>
+          </span>
         </footer>
       </div>
 

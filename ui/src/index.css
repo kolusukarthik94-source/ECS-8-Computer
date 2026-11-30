@@ -786,8 +786,8 @@ input[type='range']:disabled {
   max-height: 340px;
   overflow: auto;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 12.5px;
-  line-height: 1.8;
+  font-size: 13px;
+  line-height: 1.75;
   padding: 4px 0 10px;
 }
 
@@ -815,18 +815,18 @@ input[type='range']:disabled {
 }
 
 .code-gutter {
-  color: rgba(139, 148, 158, 0.45);
+  color: rgba(139, 148, 158, 0.55);
   user-select: none;
   text-align: right;
   min-width: 32px;
 }
 
 .tok-plain {
-  color: rgba(230, 237, 243, 0.75);
+  color: rgba(230, 237, 243, 0.82);
 }
 
 .tok-comment {
-  color: rgba(139, 148, 158, 0.55);
+  color: rgba(139, 148, 158, 0.62);
   font-style: italic;
 }
 
@@ -969,6 +969,91 @@ input[type='range']:disabled {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.22);
   background-clip: content-box;
+}
+
+/* ============================================================
+   Polish: focus, skeletons, key hints, accents
+   ============================================================ */
+
+:focus-visible {
+  outline: 2px solid rgba(34, 211, 238, 0.75);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.28);
+  color: #ffffff;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.program-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.program-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #22d3ee, #34d399);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.9);
+}
+
+input[type='range']:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.22);
+}
+
+@media (hover: none) {
+  .card:hover {
+    transform: none;
+  }
 }
 
 /* ============================================================

@@ -3,7 +3,7 @@ import { Cpu } from 'lucide-react'
 
 function Pill({ children }: { children: ReactNode }) {
   return (
-    <span className="hidden rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-white/55 sm:inline-block">
+    <span className="hidden rounded-lg border border-white/[0.12] bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-white/65 sm:inline-block">
       {children}
     </span>
   )
@@ -25,7 +25,7 @@ export function TopBar({ cycle, pc }: Props) {
           <h1 className="text-[17px] font-bold leading-tight tracking-tight">
             ECS-8 <span className="gradient-text">Full-Stack Computer</span>
           </h1>
-          <p className="text-[11px] text-white/40">VM · Assembler · Single-cycle CPU simulator</p>
+          <p className="text-[11px] text-white/50">VM · Assembler · Single-cycle CPU simulator</p>
         </div>
       </div>
 
@@ -33,12 +33,15 @@ export function TopBar({ cycle, pc }: Props) {
         <Pill>8-bit ISA</Pill>
         <Pill>256 B unified RAM</Pill>
         <Pill>CPI 1.0</Pill>
-        <div className="ml-1 flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[11px]">
+        <div
+          className="ml-1 flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] tabular"
+          aria-live="polite"
+        >
           <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          <span className="text-white/35">cycle </span>
+          <span className="text-white/45">cycle </span>
           <span className="text-cyan-300">{cycle}</span>
-          <span className="mx-1 text-white/15">·</span>
-          <span className="text-white/35">PC </span>
+          <span className="mx-1 text-white/20">·</span>
+          <span className="text-white/45">PC </span>
           <span className="text-emerald-300">0x{pc.toString(16).toUpperCase().padStart(2, '0')}</span>
         </div>
       </div>

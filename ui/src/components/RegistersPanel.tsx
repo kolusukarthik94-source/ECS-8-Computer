@@ -17,7 +17,7 @@ export function RegistersPanel({ regs, previous }: Props) {
     <div className="card p-4">
       <div className="mb-3 flex items-center justify-between">
         <span className="section-label">Register File</span>
-        <span className="font-mono text-[10px] text-white/30">4 × 8-bit</span>
+        <span className="font-mono text-[10px] text-white/40">4 × 8-bit</span>
       </div>
 
       <div className="grid grid-cols-2 gap-2.5">
@@ -34,16 +34,16 @@ export function RegistersPanel({ regs, previous }: Props) {
               ].join(' ')}
             >
               <div className="flex items-baseline justify-between">
-                <span className="font-mono text-[11px] font-semibold text-white/45">{REG_NAMES[i]}</span>
-                <span className="font-mono text-[10px] text-white/30">{bin(value)}</span>
+                <span className="font-mono text-[11px] font-semibold text-white/55">{REG_NAMES[i]}</span>
+                <span className="font-mono text-[10px] tabular text-white/40">{bin(value)}</span>
               </div>
               <div
                 key={`${i}-${value}`}
-                className={`reg-value mt-0.5 font-mono text-2xl font-bold leading-none ${changed ? 'is-changed' : ''}`}
+                className={`reg-value mt-0.5 font-mono text-2xl font-bold leading-none tabular ${changed ? 'is-changed' : ''}`}
               >
                 {value}
               </div>
-              <div className="mt-1 font-mono text-[10px] text-cyan-300/80">0x{hex(value)}</div>
+              <div className="mt-1 font-mono text-[10px] tabular text-cyan-300/90">0x{hex(value)}</div>
               <div className="reg-bar mt-2">
                 <div style={{ width: `${(value / 255) * 100}%`, background: REG_BARS[i] }} />
               </div>

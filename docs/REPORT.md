@@ -66,6 +66,6 @@ This project demonstrates a rigorous, complete understanding of computer systems
 - docs/ISA.md, VM_SPEC.md, DAY1_GATES.md, DAY6_OS_PERSPECTIVE.md
 - src/ (all modules with extensive comments)
 - tests/ and programs/ (verified artifacts)
-- SCHEDULE.md and README.md (original plan)
+- README.md (original plan)
 
-**Total focused effort**: Matched the ~32-hour aggressive schedule.
+**Total focused effort**: ~32 hours of focused work.

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
+import { Check, Copy } from 'lucide-react'
 
 interface Props {
   sources: {
@@ -87,12 +88,23 @@ function renderCode(line: string): ReactNode {
 
 export function CodeViewer({ sources, activeHexLine }: Props) {
   const [tab, setTab] = useState<Tab>('asm')
+  const [copied, setCopied] = useState(false)
 
   const available = TABS.filter((t) => (t.id === 'vm' ? sources.vm !== null : true))
   const current = available.some((t) => t.id === tab) ? tab : (available[0]?.id ?? 'asm')
 
   const content = current === 'vm' ? (sources.vm ?? '') : current === 'asm' ? sources.asm : sources.hex
   const lines = useMemo(() => content.replace(/\r/g, '').split('\n'), [content])
+
+  const copySource = async () => {
+    try {
+      await navigator.clipboard.writeText(content)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1600)
+    } catch {
+      setCopied(false)
+    }
+  }
 
   return (
     <div className="card overflow-hidden">
@@ -103,18 +115,30 @@ export function CodeViewer({ sources, activeHexLine }: Props) {
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
+              aria-pressed={current === t.id}
               className={[
                 'rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors',
                 current === t.id
-                  ? 'bg-white/[0.08] text-white shadow-[0_0_18px_-10px_rgba(34,211,238,0.9)]'
-                  : 'text-white/40 hover:bg-white/[0.04] hover:text-white/70',
+                  ? 'bg-white/[0.08] text-white shadow-[0_0_18px_-10px_rgba(34,211,238,0.9)] ring-1 ring-white/10'
+                  : 'text-white/45 hover:bg-white/[0.04] hover:text-white/75',
               ].join(' ')}
             >
               {t.label}
             </button>
           ))}
         </div>
-        <span className="font-mono text-[10px] text-white/25">{lines.length} lines</span>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => void copySource()}
+            aria-label="Copy source to clipboard"
+            className="btn-ghost flex items-center gap-1.5 rounded-md px-2 py-1 text-[10px] font-medium text-white/50 hover:text-white/85"
+          >
+            {copied ? <Check className="h-3 w-3 text-emerald-300" /> : <Copy className="h-3 w-3" />}
+            {copied ? 'Copied' : 'Copy'}
+          </button>
+          <span className="font-mono text-[10px] tabular text-white/35">{lines.length} lines</span>
+        </div>
       </div>
 
       <div className="code-scroll py-2">

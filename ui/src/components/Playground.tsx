@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Loader2, Play, TerminalSquare, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { AlertTriangle, Loader2, Play, TerminalSquare, X } from 'lucide-react'
 
 type Kind = 'asm' | 'vm'
 
@@ -27,6 +27,11 @@ export function Playground({ open, onClose, onRun }: Props) {
   const [source, setSource] = useState(ASM_SAMPLE)
   const [error, setError] = useState<string | null>(null)
   const [running, setRunning] = useState(false)
+  const editorRef = useRef<HTMLTextAreaElement>(null)
+
+  useEffect(() => {
+    if (open) editorRef.current?.focus()
+  }, [open])
 
   useEffect(() => {
     if (!open) return
@@ -76,7 +81,7 @@ export function Playground({ open, onClose, onRun }: Props) {
             </div>
             <div>
               <div className="text-sm font-semibold text-white/90">Assembly Playground</div>
-              <div className="text-[10px] text-white/35">Write ECS-8 code, assemble it, replay every cycle</div>
+              <div className="text-[10px] text-white/45">Write ECS-8 code, assemble it, replay every cycle</div>
             </div>
           </div>
 
@@ -90,7 +95,7 @@ export function Playground({ open, onClose, onRun }: Props) {
                   className={
                     kind === k
                       ? 'rounded-md bg-white/[0.12] px-2.5 py-1 text-[11px] font-semibold text-white shadow-[0_0_18px_-8px_rgba(34,211,238,0.9)]'
-                      : 'rounded-md px-2.5 py-1 text-[11px] text-white/40 hover:text-white/70'
+                      : 'rounded-md px-2.5 py-1 text-[11px] text-white/50 hover:text-white/75'
                   }
                 >
                   {k.toUpperCase()}
@@ -101,7 +106,7 @@ export function Playground({ open, onClose, onRun }: Props) {
               type="button"
               onClick={onClose}
               aria-label="Close playground"
-              className="grid h-8 w-8 place-items-center rounded-lg text-white/40 hover:bg-white/[0.06] hover:text-white"
+              className="grid h-8 w-8 place-items-center rounded-lg text-white/50 hover:bg-white/[0.06] hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -110,6 +115,7 @@ export function Playground({ open, onClose, onRun }: Props) {
 
         <div className="p-4">
           <textarea
+            ref={editorRef}
             value={source}
             onChange={(e) => setSource(e.target.value)}
             onKeyDown={(e) => {
@@ -122,17 +128,28 @@ export function Playground({ open, onClose, onRun }: Props) {
 
           {error && (
             <div className="mt-3 flex items-start gap-2 rounded-lg border border-rose-400/30 bg-rose-400/[0.08] px-3 py-2 text-[11.5px] text-rose-200">
-              <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400" />
+              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <span className="whitespace-pre-wrap">{error}</span>
             </div>
           )}
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-[10.5px] text-white/30">
-              {kind === 'asm'
-                ? 'Assembly · labels & .asm syntax · Ctrl+Enter to run'
-                : 'Stack VM · push / pop / add / sub · Ctrl+Enter to run'}
-            </span>
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[10.5px] text-white/45">
+              <span className="tabular">
+                {source.split('\n').length} lines · {source.length} chars
+              </span>
+              <span className="text-white/15">·</span>
+              <span className="flex items-center gap-1">
+                <kbd className="kbd">Ctrl</kbd>
+                <span>+</span>
+                <kbd className="kbd">Enter</kbd>
+                <span>run</span>
+              </span>
+              <span className="flex items-center gap-1">
+                <kbd className="kbd">Esc</kbd>
+                <span>close</span>
+              </span>
+            </div>
             <button
               type="button"
               onClick={() => void submit()}
