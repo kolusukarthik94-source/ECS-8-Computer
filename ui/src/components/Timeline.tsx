@@ -58,7 +58,7 @@ export function Timeline({
       <div className="mb-3 flex items-center justify-between">
         <span className="section-label">Cycle Timeline</span>
         <span className="font-mono text-[11px] tabular text-white/55">
-          cycle <span className="text-cyan-300">{total === 0 ? 0 : index + 1}</span>
+          cycle <span className="text-blue-300">{total === 0 ? 0 : index + 1}</span>
           <span className="text-white/25"> / </span>
           {total}
         </span>
@@ -74,7 +74,7 @@ export function Timeline({
         className="w-full"
         aria-label="Cycle position"
         style={{
-          background: `linear-gradient(90deg, rgba(34,211,238,.95) 0%, rgba(52,211,153,.95) ${pct}%, rgba(255,255,255,.08) ${pct}%, rgba(255,255,255,.08) 100%)`,
+            background: `linear-gradient(90deg, rgba(91,124,250,.95) 0%, rgba(227,191,122,.95) ${pct}%, rgba(255,255,255,.08) ${pct}%, rgba(255,255,255,.08) 100%)`,
         }}
       />
 
@@ -130,7 +130,7 @@ export function Timeline({
               className={[
                 'rounded-md px-2 py-1 font-mono text-[11px] transition-colors',
                 speed === s
-                  ? 'bg-cyan-400/15 text-cyan-300 ring-1 ring-cyan-400/40 shadow-[0_0_14px_-6px_rgba(34,211,238,0.9)]'
+                  ? 'bg-blue-400/15 text-blue-200 ring-1 ring-blue-400/40 shadow-[0_0_14px_-6px_rgba(91,124,250,0.9)]'
                   : 'text-white/40 hover:bg-white/[0.06] hover:text-white/70',
               ].join(' ')}
             >

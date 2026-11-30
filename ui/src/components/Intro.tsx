@@ -92,11 +92,6 @@ export function Intro({ onStart }: { onStart: () => void }) {
           <span className={`intro-caret${done ? ' is-done' : ''}`} aria-hidden />
         </h1>
 
-        <p className="intro-sub">
-          An 8-bit machine built from first principles — a stack VM, a two-pass assembler, and a
-          single-cycle CPU you can replay cycle by cycle.
-        </p>
-
         <div className="intro-chips">
           <span className="intro-chip">VM → ASM → HEX → CPU</span>
           <span className="intro-chip">8-bit ISA</span>
@@ -117,14 +112,6 @@ export function Intro({ onStart }: { onStart: () => void }) {
         <span className="intro-hint">
           press <kbd className="kbd">Enter</kbd> to begin
         </span>
-      </div>
-
-      <div className="intro-footer">
-        <span>React + FastAPI</span>
-        <span>·</span>
-        <span>cycle-accurate simulation</span>
-        <span>·</span>
-        <span>single-cycle CPU</span>
       </div>
     </div>
   )

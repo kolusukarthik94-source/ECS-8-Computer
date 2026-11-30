@@ -47,7 +47,7 @@ export function AluPanel({ snapshot }: Props) {
           </div>
           <div className="shrink-0 text-right">
             <div className="text-[10px] uppercase tracking-wider text-white/40">ALU result</div>
-            <div className="font-mono text-xl font-bold tabular text-cyan-300 text-glow">
+            <div className="font-mono text-xl font-bold tabular text-amber-200 text-glow">
               {snapshot ? snapshot.alu_result : '—'}
             </div>
           </div>

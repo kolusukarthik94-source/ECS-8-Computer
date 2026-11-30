@@ -18,8 +18,8 @@ export function TopBar({ cycle, pc }: Props) {
   return (
     <header className="rise flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] px-5 py-4 lg:px-8">
       <div className="flex items-center gap-3">
-        <div className="logo-ring grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-gradient-to-br from-cyan-400/25 to-emerald-400/15 shadow-[0_0_30px_-8px_rgba(34,211,238,0.6)]">
-          <Cpu className="h-6 w-6 text-cyan-300" />
+        <div className="logo-ring grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-gradient-to-br from-blue-500/30 to-amber-300/15 shadow-[0_0_30px_-8px_rgba(91,124,250,0.55)]">
+          <Cpu className="h-6 w-6 text-amber-200" />
           <span className="orbit-dot" aria-hidden />
           <span className="orbit-dot orbit-dot-alt" aria-hidden />
         </div>
@@ -41,7 +41,7 @@ export function TopBar({ cycle, pc }: Props) {
         >
           <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-400" />
           <span className="text-white/45">cycle </span>
-          <span className="text-cyan-300">{cycle}</span>
+          <span className="text-blue-300">{cycle}</span>
           <span className="mx-1 text-white/20">·</span>
           <span className="text-white/45">PC </span>
           <span className="text-emerald-300">0x{pc.toString(16).toUpperCase().padStart(2, '0')}</span>

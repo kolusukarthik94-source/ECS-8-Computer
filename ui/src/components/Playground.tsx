@@ -76,8 +76,8 @@ export function Playground({ open, onClose, onRun }: Props) {
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <div className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-gradient-to-br from-cyan-400/20 to-emerald-400/10">
-              <TerminalSquare className="h-5 w-5 text-cyan-300" />
+        <div className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/25 to-amber-300/10">
+          <TerminalSquare className="h-5 w-5 text-amber-200" />
             </div>
             <div>
               <div className="text-sm font-semibold text-white/90">Assembly Playground</div>
@@ -94,7 +94,7 @@ export function Playground({ open, onClose, onRun }: Props) {
                   onClick={() => switchKind(k)}
                   className={
                     kind === k
-                      ? 'rounded-md bg-white/[0.12] px-2.5 py-1 text-[11px] font-semibold text-white shadow-[0_0_18px_-8px_rgba(34,211,238,0.9)]'
+                      ? 'rounded-md bg-white/[0.12] px-2.5 py-1 text-[11px] font-semibold text-white shadow-[0_0_18px_-8px_rgba(91,124,250,0.9)]'
                       : 'rounded-md px-2.5 py-1 text-[11px] text-white/50 hover:text-white/75'
                   }
                 >

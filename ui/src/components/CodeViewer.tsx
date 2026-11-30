@@ -119,7 +119,7 @@ export function CodeViewer({ sources, activeHexLine }: Props) {
               className={[
                 'rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors',
                 current === t.id
-                  ? 'bg-white/[0.08] text-white shadow-[0_0_18px_-10px_rgba(34,211,238,0.9)] ring-1 ring-white/10'
+                  ? 'bg-white/[0.08] text-white shadow-[0_0_18px_-10px_rgba(91,124,250,0.9)] ring-1 ring-white/10'
                   : 'text-white/45 hover:bg-white/[0.04] hover:text-white/75',
               ].join(' ')}
             >
