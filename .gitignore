@@ -14,3 +14,8 @@ Thumbs.db
 # Editors
 .vscode/
 .idea/
+
+# Node / frontend
+node_modules/
+ui/dist/
+*.tsbuildinfo

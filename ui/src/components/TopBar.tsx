@@ -1,0 +1,46 @@
+import type { ReactNode } from 'react'
+import { Cpu } from 'lucide-react'
+
+function Pill({ children }: { children: ReactNode }) {
+  return (
+    <span className="hidden rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-white/55 sm:inline-block">
+      {children}
+    </span>
+  )
+}
+
+interface Props {
+  cycle: number
+  pc: number
+}
+
+export function TopBar({ cycle, pc }: Props) {
+  return (
+    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] px-5 py-4 lg:px-8">
+      <div className="flex items-center gap-3">
+        <div className="grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-gradient-to-br from-cyan-400/25 to-emerald-400/15 shadow-[0_0_30px_-8px_rgba(34,211,238,0.6)]">
+          <Cpu className="h-6 w-6 text-cyan-300" />
+        </div>
+        <div>
+          <h1 className="text-[17px] font-bold leading-tight tracking-tight">
+            ECS-8 <span className="gradient-text">Full-Stack Computer</span>
+          </h1>
+          <p className="text-[11px] text-white/40">VM · Assembler · Single-cycle CPU simulator</p>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-2">
+        <Pill>8-bit ISA</Pill>
+        <Pill>256 B unified RAM</Pill>
+        <Pill>CPI 1.0</Pill>
+        <div className="ml-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[11px]">
+          <span className="text-white/35">cycle </span>
+          <span className="text-cyan-300">{cycle}</span>
+          <span className="mx-2 text-white/15">·</span>
+          <span className="text-white/35">PC </span>
+          <span className="text-emerald-300">0x{pc.toString(16).toUpperCase().padStart(2, '0')}</span>
+        </div>
+      </div>
+    </header>
+  )
+}

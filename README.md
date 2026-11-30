@@ -73,3 +73,45 @@ ECS_Computer_Project/
 3. **Simple Calculator** — Input two numbers and an operation code; run the VM translator to produce assembly that calculates it.
 
 Tip: Since this is a simulator, you can easily "show memory dumps" and step through loops to explain branches and the datapath.
+
+---
+
+## Running the Implementation
+
+The full stack is implemented in `src/` and can be driven three ways.
+
+### 1. Command line
+```bash
+python3 src/vm_translator.py programs/add_demo.vm programs/add_demo.asm
+python3 src/assembler.py programs/demo.asm programs/demo.hex
+python3 src/cpu_simulator.py programs/demo.hex
+```
+
+### 2. React dashboard (recommended)
+```bash
+cd ui
+npm install
+npm run build
+cd ..
+python3 -m uvicorn server:app --port 8000
+# open http://127.0.0.1:8000
+```
+`server.py` exposes `GET /api/programs` and `GET /api/run/{id}`. Each run returns the VM source, generated assembly, machine code, and a per-cycle snapshot of registers, ALU flags, control signals, and memory writes, so the UI can replay execution cycle by cycle. For development run `npm run dev` inside `ui/` (Vite proxies `/api` to port 8000).
+
+### 3. Streamlit quick demo
+```bash
+streamlit run app.py
+```
+
+### Current layout
+```text
+src/          VM translator, assembler, single-cycle CPU
+programs/     demo.asm, add_demo.vm, fib.asm, prime.asm
+tests/        unit tests
+scripts/      end-to-end pipeline runner
+docs/         ISA, design notes, reports
+ui/           React + TypeScript + Tailwind dashboard
+server.py     FastAPI API + static UI host
+app.py        Streamlit UI
+```
+
