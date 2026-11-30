@@ -1,0 +1,18 @@
+// demo.vm
+// Tiny stack-based program that computes (7 + 5) > 10 ? 1 : 0
+// After translation, assemble and run in the simulator.
+// Demonstrates: push, add, eq/gt, if-goto, goto
+
+push constant 7
+push constant 5
+add
+push constant 12
+gt
+if-goto IS_GREATER
+push constant 0
+pop local 0
+goto END
+label IS_GREATER
+push constant 1
+pop local 0
+label END

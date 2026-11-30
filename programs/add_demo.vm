@@ -1,0 +1,5 @@
+// Simple VM demo: compute 7 + 3 = 10 (result left in R1)
+push constant 7
+push constant 3
+add
+// no pop: result remains on top (R1)
