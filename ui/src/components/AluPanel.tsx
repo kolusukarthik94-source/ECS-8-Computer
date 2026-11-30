@@ -6,17 +6,8 @@ interface Props {
 
 function Flag({ label, on }: { label: string; on: boolean }) {
   return (
-    <div
-      className={[
-        'flex items-center gap-1.5 rounded-lg border px-2 py-1 font-mono text-[10px] font-semibold transition-colors',
-        on
-          ? 'border-emerald-400/50 bg-emerald-400/10 text-emerald-300'
-          : 'border-white/[0.07] bg-white/[0.02] text-white/30',
-      ].join(' ')}
-    >
-      <span
-        className={`h-1.5 w-1.5 rounded-full ${on ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]' : 'bg-white/20'}`}
-      />
+    <div className={`flag-pill ${on ? 'is-on' : ''}`}>
+      <span className="flag-dot" />
       {label}
     </div>
   )
@@ -40,25 +31,23 @@ export function AluPanel({ snapshot }: Props) {
       <div className="mb-3 flex items-center justify-between">
         <span className="section-label">Datapath · ALU · Control</span>
         {snapshot && (
-          <span className="font-mono text-[10px] text-white/30">
-            0x{hex(snapshot.instr, 4)}
-          </span>
+          <span className="font-mono text-[10px] text-white/30">0x{hex(snapshot.instr, 4)}</span>
         )}
       </div>
 
-      <div className="rounded-xl border border-white/[0.07] bg-black/30 p-3">
-        <div className="flex items-center justify-between gap-3">
+      <div className="alu-screen p-3">
+        <div className="relative z-10 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <div className="truncate font-mono text-lg font-semibold text-white/90">
+            <div className="mnemonic truncate font-mono text-lg font-semibold">
               {snapshot ? snapshot.mnemonic : '—'}
             </div>
             <div className="mt-0.5 font-mono text-[10px] text-white/35">
-              {snapshot ? `${snapshot.instr.toString(2).padStart(16, '0')}` : 'waiting for execution'}
+              {snapshot ? snapshot.instr.toString(2).padStart(16, '0') : 'waiting for execution'}
             </div>
           </div>
           <div className="shrink-0 text-right">
             <div className="text-[10px] uppercase tracking-wider text-white/30">ALU result</div>
-            <div className="font-mono text-xl font-bold text-cyan-300">
+            <div className="font-mono text-xl font-bold text-cyan-300 text-glow">
               {snapshot ? snapshot.alu_result : '—'}
             </div>
           </div>
@@ -69,7 +58,10 @@ export function AluPanel({ snapshot }: Props) {
         <Flag label="ZERO" on={!!snapshot?.zero} />
         <Flag label="SIGN" on={!!snapshot?.sign} />
         <div className="ml-auto font-mono text-[10px] text-white/35">
-          ALUOp: <span className="text-amber-300">{snapshot ? ALU_NAMES[snapshot.control.ALUOp] : '—'}</span>
+          ALUOp:{' '}
+          <span className="text-amber-300">
+            {snapshot ? ALU_NAMES[snapshot.control.ALUOp] : '—'}
+          </span>
         </div>
       </div>
 
@@ -82,16 +74,11 @@ export function AluPanel({ snapshot }: Props) {
             return (
               <div
                 key={key}
-                className={[
-                  'rounded-md border px-1.5 py-1 text-center font-mono text-[9.5px] transition-colors',
-                  on
-                    ? 'border-cyan-400/40 bg-cyan-400/10 text-cyan-200'
-                    : 'border-white/[0.06] bg-white/[0.015] text-white/25',
-                ].join(' ')}
+                className={`signal-pill ${on ? 'is-on' : ''}`}
                 title={`${label} = ${raw}`}
               >
                 <div className="truncate">{label}</div>
-                <div className={on ? 'text-cyan-300' : 'text-white/20'}>{key === 'ALUOp' ? raw : raw}</div>
+                <div className={on ? 'text-cyan-300' : 'text-white/20'}>{raw}</div>
               </div>
             )
           })}

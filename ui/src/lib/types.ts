@@ -68,6 +68,38 @@ export const ALU_NAMES: Record<number, string> = {
 
 export const REG_NAMES = ['R0', 'R1', 'R2', 'R3']
 
+export const OPCODE_COLORS = [
+  '148,163,184',
+  '56,189,248',
+  '52,211,153',
+  '251,113,133',
+  '167,139,250',
+  '232,121,249',
+  '129,140,248',
+  '251,191,36',
+  '251,146,60',
+  '163,230,53',
+  '244,114,182',
+  '45,212,191',
+]
+
+export const OPCODE_NAMES = ['HLT', 'LDI', 'ADD', 'SUB', 'AND', 'OR', 'NOT', 'LW', 'SW', 'BEQ', 'JMP', 'BGT']
+
+export const OPCODE_DESCRIPTIONS: Record<string, string> = {
+  HLT: 'Halt execution',
+  LDI: 'Load immediate',
+  ADD: 'Add registers',
+  SUB: 'Subtract registers',
+  AND: 'Bitwise AND',
+  OR: 'Bitwise OR',
+  NOT: 'Bitwise NOT',
+  LW: 'Load word from memory',
+  SW: 'Store word to memory',
+  BEQ: 'Branch if equal',
+  JMP: 'Jump to address',
+  BGT: 'Branch if greater',
+}
+
 export function hex(n: number, width = 2): string {
   return n.toString(16).toUpperCase().padStart(width, '0')
 }

@@ -12,6 +12,7 @@ Endpoints:
 import contextlib
 import io
 import os
+import shutil
 import sys
 import tempfile
 
@@ -19,6 +20,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 if BASE_DIR not in sys.path:
@@ -105,70 +107,100 @@ def _disassemble(opcode: int, rd: int, rs1: int, field: int) -> str:
     return name
 
 
+def _execute(asm_path: str):
+    """Assemble and run, returning sources, initial memory, snapshots, and final state."""
+    work_dir = tempfile.mkdtemp(prefix="ecs8_run_")
+    try:
+        hex_path = os.path.join(work_dir, "program.hex")
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                Assembler().assemble_file(asm_path, hex_path)
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=f"Assembly failed: {exc}") from exc
+
+        asm_source = _read(asm_path)
+        hex_source = _read(hex_path)
+
+        cpu = CPU(max_cycles=5000)
+        with contextlib.redirect_stdout(io.StringIO()):
+            cpu.load_hex_file(hex_path)
+        initial_memory = cpu.memory[:]
+
+        snapshots = []
+        try:
+            while True:
+                before_mem = cpu.memory[:]
+                with contextlib.redirect_stdout(io.StringIO()):
+                    alive = cpu.step()
+
+                writes = [
+                    [addr, cpu.memory[addr]]
+                    for addr in range(256)
+                    if cpu.memory[addr] != before_mem[addr]
+                ]
+
+                is_halt = cpu.opcode == 0
+
+                snapshots.append(
+                    {
+                        "cycle": cpu.cycle_count,
+                        "pc": cpu.prev_pc,
+                        "next_pc": cpu.pc,
+                        "instr": cpu.current_instr,
+                        "mnemonic": _disassemble(cpu.opcode, cpu.rd, cpu.rs1, cpu.rs2_or_imm),
+                        "opcode": cpu.opcode,
+                        "rd": cpu.rd,
+                        "rs1": cpu.rs1,
+                        "field": cpu.rs2_or_imm,
+                        "control": {k: int(v) for k, v in cpu.control.items()},
+                        "alu_result": 0 if is_halt else cpu.alu_result,
+                        "zero": 0 if is_halt else cpu.zero_flag,
+                        "sign": 0 if is_halt else cpu.sign_flag,
+                        "regs": cpu.regs[:],
+                        "writes": writes,
+                        "halted": cpu.halted,
+                    }
+                )
+
+                if not alive or cpu.cycle_count >= 5000:
+                    break
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=f"Execution failed: {exc}") from exc
+
+        final = {
+            "cycles": cpu.cycle_count,
+            "halted": cpu.halted,
+            "pc": cpu.pc,
+            "regs": cpu.regs[:],
+        }
+        return asm_source, hex_source, initial_memory, snapshots, final
+    finally:
+        shutil.rmtree(work_dir, ignore_errors=True)
+
+
 def _run(pid: str) -> dict:
     meta = PROGRAMS.get(pid)
     if meta is None:
         raise HTTPException(status_code=404, detail=f"Unknown program '{pid}'")
 
-    tmp = tempfile.mkdtemp(prefix="ecs8_")
     vm_source = None
-
     if meta["kind"] == "vm":
         vm_path = os.path.join(BASE_DIR, meta["vm"])
         vm_source = _read(vm_path)
-        asm_path = os.path.join(tmp, "program.asm")
-        with contextlib.redirect_stdout(io.StringIO()):
-            VMTranslator().translate_file(vm_path, asm_path)
+        work_dir = tempfile.mkdtemp(prefix="ecs8_vm_")
+        try:
+            asm_path = os.path.join(work_dir, "program.asm")
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    VMTranslator().translate_file(vm_path, asm_path)
+            except Exception as exc:
+                raise HTTPException(status_code=400, detail=f"VM translation failed: {exc}") from exc
+            asm_source, hex_source, initial_memory, snapshots, final = _execute(asm_path)
+        finally:
+            shutil.rmtree(work_dir, ignore_errors=True)
     else:
         asm_path = os.path.join(BASE_DIR, meta["asm"])
-
-    hex_path = os.path.join(tmp, "program.hex")
-    with contextlib.redirect_stdout(io.StringIO()):
-        Assembler().assemble_file(asm_path, hex_path)
-
-    asm_source = _read(asm_path)
-    hex_source = _read(hex_path)
-
-    cpu = CPU(max_cycles=5000)
-    with contextlib.redirect_stdout(io.StringIO()):
-        cpu.load_hex_file(hex_path)
-    initial_memory = cpu.memory[:]
-
-    snapshots = []
-    while True:
-        before_mem = cpu.memory[:]
-        with contextlib.redirect_stdout(io.StringIO()):
-            alive = cpu.step()
-
-        writes = [
-            [addr, cpu.memory[addr]]
-            for addr in range(256)
-            if cpu.memory[addr] != before_mem[addr]
-        ]
-
-        snapshots.append(
-            {
-                "cycle": cpu.cycle_count,
-                "pc": cpu.prev_pc,
-                "next_pc": cpu.pc,
-                "instr": cpu.current_instr,
-                "mnemonic": _disassemble(cpu.opcode, cpu.rd, cpu.rs1, cpu.rs2_or_imm),
-                "opcode": cpu.opcode,
-                "rd": cpu.rd,
-                "rs1": cpu.rs1,
-                "field": cpu.rs2_or_imm,
-                "control": {k: int(v) for k, v in cpu.control.items()},
-                "alu_result": cpu.alu_result,
-                "zero": cpu.zero_flag,
-                "sign": cpu.sign_flag,
-                "regs": cpu.regs[:],
-                "writes": writes,
-                "halted": cpu.halted,
-            }
-        )
-
-        if not alive or cpu.cycle_count >= 5000:
-            break
+        asm_source, hex_source, initial_memory, snapshots, final = _execute(asm_path)
 
     return {
         "id": pid,
@@ -178,12 +210,7 @@ def _run(pid: str) -> dict:
         "sources": {"vm": vm_source, "asm": asm_source, "hex": hex_source},
         "initial_memory": initial_memory,
         "snapshots": snapshots,
-        "final": {
-            "cycles": cpu.cycle_count,
-            "halted": cpu.halted,
-            "pc": cpu.pc,
-            "regs": cpu.regs[:],
-        },
+        "final": final,
     }
 
 
@@ -203,6 +230,59 @@ def list_programs():
 @app.get("/api/run/{pid}")
 def run_program(pid: str):
     return _run(pid)
+
+
+class SourceRequest(BaseModel):
+    source: str
+    kind: str = "asm"
+
+
+MAX_SOURCE_CHARS = 20000
+
+
+@app.post("/api/run-source")
+def run_source(req: SourceRequest):
+    kind = req.kind.strip().lower()
+    if kind not in ("asm", "vm"):
+        raise HTTPException(status_code=400, detail="kind must be 'asm' or 'vm'")
+    if not req.source.strip():
+        raise HTTPException(status_code=400, detail="source is empty")
+    if len(req.source) > MAX_SOURCE_CHARS:
+        raise HTTPException(status_code=400, detail=f"source exceeds {MAX_SOURCE_CHARS} characters")
+
+    work_dir = tempfile.mkdtemp(prefix="ecs8_custom_")
+    try:
+        vm_source = None
+        if kind == "vm":
+            vm_path = os.path.join(work_dir, "custom.vm")
+            with open(vm_path, "w", encoding="utf-8") as f:
+                f.write(req.source)
+            asm_path = os.path.join(work_dir, "custom.asm")
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    VMTranslator().translate_file(vm_path, asm_path)
+            except Exception as exc:
+                raise HTTPException(status_code=400, detail=f"VM translation failed: {exc}") from exc
+            vm_source = req.source
+        else:
+            asm_path = os.path.join(work_dir, "custom.asm")
+            with open(asm_path, "w", encoding="utf-8") as f:
+                f.write(req.source)
+
+        asm_source, hex_source, initial_memory, snapshots, final = _execute(asm_path)
+    finally:
+        shutil.rmtree(work_dir, ignore_errors=True)
+
+    return {
+        "id": "custom",
+        "name": "Custom Program",
+        "description": "Executed from the assembly playground",
+        "kind": kind,
+        "sources": {"vm": vm_source, "asm": asm_source, "hex": hex_source},
+        "initial_memory": initial_memory,
+        "snapshots": snapshots,
+        "final": final,
+    }
 
 
 DIST_DIR = os.path.join(BASE_DIR, "ui", "dist")

@@ -96,7 +96,13 @@ cd ..
 python3 -m uvicorn server:app --port 8000
 # open http://127.0.0.1:8000
 ```
-`server.py` exposes `GET /api/programs` and `GET /api/run/{id}`. Each run returns the VM source, generated assembly, machine code, and a per-cycle snapshot of registers, ALU flags, control signals, and memory writes, so the UI can replay execution cycle by cycle. For development run `npm run dev` inside `ui/` (Vite proxies `/api` to port 8000).
+
+**One-click launch (Windows):** double-click the **ECS-8 Computer** shortcut on your Desktop, or `start_ecs8.bat` in this folder. It starts the server (building the UI first if needed) and opens the dashboard. Use `stop_ecs8.bat` to stop the server.
+`server.py` exposes `GET /api/programs` and `GET /api/run/{id}`. Each run returns the VM source, generated assembly, machine code, and a per-cycle snapshot of registers, ALU flags, control signals, and memory writes, so the UI can replay execution cycle by cycle. For development run `npm run dev` inside `ui/` (Vite proxies `/api` to port 8000). The sidebar's **Write your own** button opens an assembly playground backed by `POST /api/run-source`, which assembles and executes custom `.asm` or VM source in the browser.
+
+The dashboard uses an opcode-colored 16×16 memory map (hover any byte for its address/value/region, with PC and write highlights), an ISA reference, syntax-highlighted VM/ASM/HEX views, and staggered entrance animations. Deep-link a program with `?program=fib` (or `demo`, `add_demo`, `prime`).
+
+![ECS-8 dashboard](docs/dashboard.png)
 
 ### 3. Streamlit quick demo
 ```bash

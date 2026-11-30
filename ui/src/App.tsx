@@ -3,11 +3,13 @@ import { AluPanel } from './components/AluPanel'
 import { CodeViewer } from './components/CodeViewer'
 import { MemoryGrid } from './components/MemoryGrid'
 import { PipelineStrip } from './components/PipelineStrip'
+import { Playground } from './components/Playground'
+import { IsaCard } from './components/IsaCard'
 import { ProgramList } from './components/ProgramList'
 import { RegistersPanel } from './components/RegistersPanel'
 import { Timeline } from './components/Timeline'
 import { TopBar } from './components/TopBar'
-import { fetchPrograms, runProgram } from './lib/api'
+import { fetchPrograms, runProgram, runSource } from './lib/api'
 import type { ProgramInfo, RunResult } from './lib/types'
 
 export default function App() {
@@ -19,12 +21,15 @@ export default function App() {
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [speed, setSpeed] = useState(1)
+  const [playgroundOpen, setPlaygroundOpen] = useState(false)
 
   useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get('program')
     fetchPrograms()
       .then((list) => {
         setPrograms(list)
-        if (list.length > 0) setSelected(list[0].id)
+        const initial = list.find((p) => p.id === requested) ?? list[0]
+        if (initial) setSelected(initial.id)
       })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)))
   }, [])
@@ -42,6 +47,16 @@ export default function App() {
     } finally {
       setLoading(false)
     }
+  }, [])
+
+  const runCustom = useCallback(async (source: string, kind: 'asm' | 'vm') => {
+    const result = await runSource(source, kind)
+    setData(result)
+    setSelected(null)
+    setError(null)
+    setIndex(0)
+    setPlaying(true)
+    setPlaygroundOpen(false)
   }, [])
 
   const autoRan = useRef(false)
@@ -94,51 +109,64 @@ export default function App() {
 
         <main className="mx-auto max-w-[1560px] px-4 py-5 lg:px-8">
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-[310px_minmax(0,1fr)]">
-            <aside className="space-y-4">
+            <aside className="rise space-y-4" style={{ animationDelay: '60ms' }}>
               <ProgramList
                 programs={programs}
                 selected={selected}
                 onSelect={(id) => {
                   setSelected(id)
+                  window.history.replaceState(null, '', `?program=${id}`)
                   void run(id)
                 }}
                 onRun={() => selected && void run(selected)}
+                onOpenPlayground={() => setPlaygroundOpen(true)}
                 loading={loading}
                 error={error}
                 data={data}
               />
+              <IsaCard />
             </aside>
 
             <section className="min-w-0 space-y-4">
-              <PipelineStrip kind={data?.kind ?? null} ready={!!data} cycle={cycle} total={total} />
+              <div className="rise" style={{ animationDelay: '100ms' }}>
+                <PipelineStrip kind={data?.kind ?? null} ready={!!data} cycle={cycle} total={total} />
+              </div>
 
               <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-                <div className="space-y-4">
+                <div className="rise space-y-4" style={{ animationDelay: '150ms' }}>
                   <RegistersPanel regs={snapshot?.regs ?? [0, 0, 0, 0]} previous={previousRegs} />
                   <AluPanel snapshot={snapshot} />
                 </div>
-                <MemoryGrid memory={memory} written={written} pc={pc} />
+                <div className="rise h-full" style={{ animationDelay: '190ms' }}>
+                  <MemoryGrid memory={memory} written={written} pc={pc} />
+                </div>
               </div>
 
-              <Timeline
-                index={safeIndex}
-                total={total}
-                playing={playing}
-                speed={speed}
-                onIndex={(i) => {
-                  setPlaying(false)
-                  setIndex(i)
-                }}
-                onToggle={() => setPlaying((p) => !p)}
-                onReset={() => {
-                  setPlaying(false)
-                  setIndex(0)
-                }}
-                onSpeed={setSpeed}
-                disabled={!data}
-              />
+              <div className="rise" style={{ animationDelay: '230ms' }}>
+                <Timeline
+                  index={safeIndex}
+                  total={total}
+                  playing={playing}
+                  speed={speed}
+                  onIndex={(i) => {
+                    setPlaying(false)
+                    setIndex(i)
+                  }}
+                  onToggle={() => setPlaying((p) => !p)}
+                  onReset={() => {
+                    setPlaying(false)
+                    setIndex(0)
+                  }}
+                  onSpeed={setSpeed}
+                  disabled={!data}
+                />
+              </div>
 
-              {data && <CodeViewer sources={data.sources} activeHexLine={activeHexLine} />}
+              {data && (
+                <div className="rise" style={{ animationDelay: '270ms' }}>
+                  <CodeViewer sources={data.sources} activeHexLine={activeHexLine} />
+                </div>
+              )}
             </section>
           </div>
         </main>
@@ -147,6 +175,12 @@ export default function App() {
           ECS-8 · 8-bit single-cycle computer · VM → Assembly → Machine code → CPU · React + FastAPI + Tailwind
         </footer>
       </div>
+
+      <Playground
+        open={playgroundOpen}
+        onClose={() => setPlaygroundOpen(false)}
+        onRun={runCustom}
+      />
     </>
   )
 }

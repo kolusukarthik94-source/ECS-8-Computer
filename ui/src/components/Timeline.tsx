@@ -32,7 +32,7 @@ function IconButton({
       aria-label={label}
       onClick={onClick}
       disabled={disabled}
-      className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white/[0.03] text-white/70 transition-colors hover:bg-white/[0.08] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+      className="btn-ghost grid h-9 w-9 place-items-center rounded-lg disabled:cursor-not-allowed disabled:opacity-30"
     >
       {children}
     </button>
@@ -51,6 +51,7 @@ export function Timeline({
   disabled,
 }: Props) {
   const max = Math.max(total - 1, 0)
+  const pct = max > 0 ? (Math.min(index, max) / max) * 100 : 0
 
   return (
     <div className="card p-4">
@@ -72,23 +73,39 @@ export function Timeline({
         disabled={disabled || total === 0}
         className="w-full"
         aria-label="Cycle position"
+        style={{
+          background: `linear-gradient(90deg, rgba(34,211,238,.95) 0%, rgba(52,211,153,.95) ${pct}%, rgba(255,255,255,.08) ${pct}%, rgba(255,255,255,.08) 100%)`,
+        }}
       />
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-1 flex justify-between font-mono text-[9px] text-white/25">
+        <span>0</span>
+        <span>{max}</span>
+      </div>
+
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1.5">
-          <IconButton label="Previous cycle" onClick={() => onIndex(Math.max(0, index - 1))} disabled={disabled || index <= 0}>
+          <IconButton
+            label="Previous cycle"
+            onClick={() => onIndex(Math.max(0, index - 1))}
+            disabled={disabled || index <= 0}
+          >
             <ChevronLeft className="h-4 w-4" />
           </IconButton>
           <button
             type="button"
             onClick={onToggle}
             disabled={disabled || total === 0}
-            className="flex h-9 items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-500 px-4 text-[12px] font-semibold text-slate-950 transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-30"
+            className="btn-primary flex h-9 items-center gap-2 rounded-lg px-4 text-[12px] font-semibold disabled:cursor-not-allowed disabled:opacity-30"
           >
             {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             {playing ? 'Pause' : 'Play'}
           </button>
-          <IconButton label="Next cycle" onClick={() => onIndex(Math.min(max, index + 1))} disabled={disabled || index >= max}>
+          <IconButton
+            label="Next cycle"
+            onClick={() => onIndex(Math.min(max, index + 1))}
+            disabled={disabled || index >= max}
+          >
             <ChevronRight className="h-4 w-4" />
           </IconButton>
           <IconButton label="Reset" onClick={onReset} disabled={disabled}>
@@ -106,7 +123,7 @@ export function Timeline({
               className={[
                 'rounded-md px-2 py-1 font-mono text-[11px] transition-colors',
                 speed === s
-                  ? 'bg-cyan-400/15 text-cyan-300 ring-1 ring-cyan-400/40'
+                  ? 'bg-cyan-400/15 text-cyan-300 ring-1 ring-cyan-400/40 shadow-[0_0_14px_-6px_rgba(34,211,238,0.9)]'
                   : 'text-white/40 hover:bg-white/[0.06] hover:text-white/70',
               ].join(' ')}
             >

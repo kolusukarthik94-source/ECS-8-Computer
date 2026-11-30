@@ -1,4 +1,4 @@
-import { Binary, Braces, ChevronRight, Cpu, TerminalSquare } from 'lucide-react'
+import { Binary, Braces, Cpu, TerminalSquare } from 'lucide-react'
 import type { ProgramKind } from '../lib/types'
 
 const STAGES = [
@@ -26,11 +26,11 @@ export function PipelineStrip({ kind, ready, cycle, total }: Props) {
           <div key={stage.id} className="flex flex-1 items-center gap-2">
             <div
               className={[
-                'flex min-w-0 flex-1 items-center gap-2.5 rounded-xl border px-3 py-2 transition-all',
+                'stage-card flex min-w-0 flex-1 items-center gap-2.5 rounded-xl border px-3 py-2',
                 skipped
                   ? 'border-white/[0.05] bg-transparent opacity-35'
                   : active
-                    ? 'border-white/[0.12] bg-white/[0.05]'
+                    ? 'is-active border-white/[0.12] bg-white/[0.05]'
                     : 'border-white/[0.06] bg-white/[0.015]',
               ].join(' ')}
             >
@@ -40,11 +40,11 @@ export function PipelineStrip({ kind, ready, cycle, total }: Props) {
                 <div className="truncate text-[10px] text-white/35">{stage.hint}</div>
               </div>
               {active && (
-                <div className="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
+                <div className="live-dot ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
               )}
             </div>
             {i < STAGES.length - 1 && (
-              <ChevronRight className="h-4 w-4 shrink-0 text-white/20" aria-hidden />
+              <div className={`pipe-link ${active ? 'is-active' : ''}`} aria-hidden />
             )}
           </div>
         )

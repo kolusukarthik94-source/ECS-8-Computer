@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import type { ReactNode } from 'react'
 
 interface Props {
   sources: {
@@ -11,17 +12,84 @@ interface Props {
 
 type Tab = 'vm' | 'asm' | 'hex'
 
-const TABS: { id: Tab; label: string; file: string }[] = [
-  { id: 'vm', label: 'VM', file: '.vm' },
-  { id: 'asm', label: 'Assembly', file: '.asm' },
-  { id: 'hex', label: 'Machine Code', file: '.hex' },
+const TABS: { id: Tab; label: string }[] = [
+  { id: 'vm', label: 'VM' },
+  { id: 'asm', label: 'Assembly' },
+  { id: 'hex', label: 'Machine Code' },
 ]
+
+const ASM_KEYWORDS = new Set([
+  'HLT',
+  'LDI',
+  'ADD',
+  'SUB',
+  'AND',
+  'OR',
+  'NOT',
+  'LW',
+  'SW',
+  'BEQ',
+  'JMP',
+  'BGT',
+])
+
+const VM_KEYWORDS = new Set([
+  'push',
+  'pop',
+  'add',
+  'sub',
+  'eq',
+  'gt',
+  'lt',
+  'and',
+  'or',
+  'not',
+  'neg',
+  'if-goto',
+  'goto',
+  'label',
+  'function',
+  'call',
+  'return',
+])
+
+function renderCode(line: string): ReactNode {
+  const commentIdx = line.search(/;|\/\//)
+  const code = commentIdx >= 0 ? line.slice(0, commentIdx) : line
+  const comment = commentIdx >= 0 ? line.slice(commentIdx) : ''
+  const parts = code.split(/(\s+|,)/)
+
+  return (
+    <>
+      {parts.map((part, i) => {
+        const token = part.trim()
+        if (!token) return <span key={i}>{part}</span>
+
+        let cls = 'tok-plain'
+        if (token === ',') cls = 'tok-plain'
+        else if (/^R[0-3]$/i.test(token)) cls = 'tok-reg'
+        else if (/^0x[0-9a-f]+$/i.test(token) || /^\d+$/.test(token)) cls = 'tok-num'
+        else if (/^[A-Za-z_][A-Za-z0-9_]*:$/.test(token)) cls = 'tok-label'
+        else if (ASM_KEYWORDS.has(token.toUpperCase()) || VM_KEYWORDS.has(token.toLowerCase())) {
+          cls = 'tok-mnemonic'
+        }
+
+        return (
+          <span key={i} className={cls}>
+            {part}
+          </span>
+        )
+      })}
+      {comment && <span className="tok-comment">{comment}</span>}
+    </>
+  )
+}
 
 export function CodeViewer({ sources, activeHexLine }: Props) {
   const [tab, setTab] = useState<Tab>('asm')
 
   const available = TABS.filter((t) => (t.id === 'vm' ? sources.vm !== null : true))
-  const current = available.some((t) => t.id === tab) ? tab : available[0]?.id ?? 'asm'
+  const current = available.some((t) => t.id === tab) ? tab : (available[0]?.id ?? 'asm')
 
   const content = current === 'vm' ? (sources.vm ?? '') : current === 'asm' ? sources.asm : sources.hex
   const lines = useMemo(() => content.replace(/\r/g, '').split('\n'), [content])
@@ -38,7 +106,7 @@ export function CodeViewer({ sources, activeHexLine }: Props) {
               className={[
                 'rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors',
                 current === t.id
-                  ? 'bg-white/[0.08] text-white'
+                  ? 'bg-white/[0.08] text-white shadow-[0_0_18px_-10px_rgba(34,211,238,0.9)]'
                   : 'text-white/40 hover:bg-white/[0.04] hover:text-white/70',
               ].join(' ')}
             >
@@ -46,9 +114,7 @@ export function CodeViewer({ sources, activeHexLine }: Props) {
             </button>
           ))}
         </div>
-        <span className="font-mono text-[10px] text-white/25">
-          {lines.length} lines
-        </span>
+        <span className="font-mono text-[10px] text-white/25">{lines.length} lines</span>
       </div>
 
       <div className="code-scroll py-2">
@@ -57,9 +123,11 @@ export function CodeViewer({ sources, activeHexLine }: Props) {
           return (
             <div key={i} className={`code-line ${isActive ? 'is-active' : ''}`}>
               <span className="code-gutter">{i + 1}</span>
-              <span className={line.trim().startsWith(';') ? 'text-white/30' : 'text-white/80'}>
-                {line || ' '}
-              </span>
+              {current === 'hex' ? (
+                <span className="tok-hex">{line || ' '}</span>
+              ) : (
+                <span>{renderCode(line)}</span>
+              )}
             </div>
           )
         })}
