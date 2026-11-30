@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AluPanel } from './components/AluPanel'
 import { CodeViewer } from './components/CodeViewer'
+import { Intro } from './components/Intro'
 import { MemoryGrid } from './components/MemoryGrid'
 import { PipelineStrip } from './components/PipelineStrip'
 import { Playground } from './components/Playground'
@@ -22,6 +23,30 @@ export default function App() {
   const [playing, setPlaying] = useState(false)
   const [speed, setSpeed] = useState(1)
   const [playgroundOpen, setPlaygroundOpen] = useState(false)
+  const [introOpen, setIntroOpen] = useState(() => {
+    if (new URLSearchParams(window.location.search).get('intro') === '0') return false
+    try {
+      return window.sessionStorage.getItem('ecs8-intro') !== '1'
+    } catch {
+      return true
+    }
+  })
+
+  const dismissIntro = useCallback(() => {
+    setIntroOpen(false)
+    try {
+      window.sessionStorage.setItem('ecs8-intro', '1')
+    } catch {}
+  }, [])
+
+  useEffect(() => {
+    if (!introOpen) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previous
+    }
+  }, [introOpen])
 
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get('program')
@@ -61,11 +86,11 @@ export default function App() {
 
   const autoRan = useRef(false)
   useEffect(() => {
-    if (!autoRan.current && selected && !data && !loading) {
+    if (!introOpen && !autoRan.current && selected && !data && !loading) {
       autoRan.current = true
       void run(selected)
     }
-  }, [selected, data, loading, run])
+  }, [selected, data, loading, run, introOpen])
 
   useEffect(() => {
     if (!playing || !data) return
@@ -123,6 +148,47 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [data, playgroundOpen, playing, index])
 
+  useEffect(() => {
+    const root = document.documentElement
+    let raf = 0
+    let card: HTMLElement | null = null
+    let px = 0
+    let py = 0
+
+    const apply = () => {
+      raf = 0
+      root.style.setProperty('--mx', `${px}px`)
+      root.style.setProperty('--my', `${py}px`)
+      if (!card) return
+      const rect = card.getBoundingClientRect()
+      card.style.setProperty('--cx', `${px - rect.left}px`)
+      card.style.setProperty('--cy', `${py - rect.top}px`)
+    }
+
+    const onMove = (e: PointerEvent) => {
+      px = e.clientX
+      py = e.clientY
+
+      const target = e.target as HTMLElement | null
+      const next = (target?.closest('.card') as HTMLElement | null) ?? null
+      if (next !== card) {
+        if (card) {
+          card.style.removeProperty('--cx')
+          card.style.removeProperty('--cy')
+        }
+        card = next
+      }
+
+      if (!raf) raf = window.requestAnimationFrame(apply)
+    }
+
+    window.addEventListener('pointermove', onMove, { passive: true })
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      if (raf) window.cancelAnimationFrame(raf)
+    }
+  }, [])
+
   const snapshots = data?.snapshots ?? []
   const total = snapshots.length
   const safeIndex = total > 0 ? Math.min(index, total - 1) : 0
@@ -146,7 +212,8 @@ export default function App() {
   return (
     <>
       <div className="app-bg" />
-      <div className="min-h-screen">
+      <div className="spotlight" aria-hidden />
+      <div className="min-h-screen" key={introOpen ? 'intro' : 'live'} inert={introOpen}>
         <TopBar cycle={cycle} pc={pc} />
 
         <main className="mx-auto max-w-[1560px] px-4 py-5 lg:px-8">
@@ -224,6 +291,8 @@ export default function App() {
           </span>
         </footer>
       </div>
+
+      {introOpen && <Intro onStart={dismissIntro} />}
 
       <Playground
         open={playgroundOpen}

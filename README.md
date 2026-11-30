@@ -2,10 +2,13 @@
 
 An 8-bit educational computer built end-to-end: a stack VM, a two-pass assembler, and a single-cycle CPU simulator with a live React dashboard.
 
+![ECS-8 welcome screen](docs/intro.png)
+
 ![ECS-8 dashboard](docs/dashboard.png)
 
 ## Highlights
 
+- **Cinematic entry screen** — a typewriter greeting, animated CPU core, and a one-click transition into the live machine.
 - **Complete abstraction stack** — VM → assembly → machine code → CPU datapath.
 - **Single-cycle CPU** — 8-bit data path, 16-bit instructions, 4 registers, 256-byte unified memory.
 - **Live dashboard** — cycle-by-cycle replay, register file, ALU and control signals, opcode-colored memory map, syntax-highlighted sources.
@@ -65,7 +68,7 @@ programs/*.vm ──▶ vm_translator.py ──▶ programs/*.asm ──▶ asse
 | `GET /api/run/{id}` | VM/ASM/HEX sources plus per-cycle snapshots |
 | `POST /api/run-source` | Assemble and run custom `.asm` or VM source |
 
-Deep-link a program with `?program=fib` (also `demo`, `add_demo`, `prime`).
+Deep-link a program with `?program=fib` (also `demo`, `add_demo`, `prime`). Append `intro=0` to skip the welcome screen.
 
 ## Tests
 

@@ -29,7 +29,9 @@ Built a tiny 8-bit CPU ("ECS-8") in Python and connected the entire computing st
 - `POST /api/run-source` — assemble and execute custom `.asm` or VM source (powers the in-browser playground)
 - `app.py` — Streamlit quick demo (alternative UI)
 
-The dashboard visualizes the pipeline (VM → ASM → HEX → CPU), the register file, the ALU/control signals, an opcode-colored 16×16 memory map (hover a byte for its address/value/region; PC and fresh writes are highlighted), an ISA reference, a cycle timeline with playback speeds, and syntax-highlighted VM/ASM/HEX sources with live instruction highlighting. **Write your own** opens an editor to run custom code in the same visualization. Programs can be deep-linked with `?program=fib`.
+The dashboard visualizes the pipeline (VM → ASM → HEX → CPU), the register file, the ALU/control signals, an opcode-colored 16×16 memory map (hover a byte for its address/value/region; PC and fresh writes are highlighted), an ISA reference, a cycle timeline with playback speeds, and syntax-highlighted VM/ASM/HEX sources with live instruction highlighting. **Write your own** opens an editor to run custom code in the same visualization. Programs can be deep-linked with `?program=fib`; append `intro=0` to skip the welcome screen. The opening screen is a cinematic "Hello, user." sequence with an animated CPU core and a one-click start into the live dashboard.
+
+![ECS-8 welcome screen](intro.png)
 
 ![ECS-8 dashboard](dashboard.png)
 

@@ -20,6 +20,8 @@ export function TopBar({ cycle, pc }: Props) {
       <div className="flex items-center gap-3">
         <div className="logo-ring grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-gradient-to-br from-cyan-400/25 to-emerald-400/15 shadow-[0_0_30px_-8px_rgba(34,211,238,0.6)]">
           <Cpu className="h-6 w-6 text-cyan-300" />
+          <span className="orbit-dot" aria-hidden />
+          <span className="orbit-dot orbit-dot-alt" aria-hidden />
         </div>
         <div>
           <h1 className="text-[17px] font-bold leading-tight tracking-tight">
