@@ -78,7 +78,7 @@ export function AluPanel({ snapshot }: Props) {
                 title={`${label} = ${raw}`}
               >
                 <div className="truncate">{label}</div>
-                <div className={on ? 'text-cyan-300' : 'text-white/20'}>{raw}</div>
+                <div className={on ? 'text-blue-300' : 'text-white/20'}>{raw}</div>
               </div>
             )
           })}

@@ -69,7 +69,7 @@ export function ProgramList({
                       'rounded px-1.5 py-0.5 font-mono text-[9px] font-bold',
                       p.kind === 'vm'
                         ? 'bg-violet-400/15 text-violet-300'
-                        : 'bg-cyan-400/15 text-cyan-300',
+                        : 'bg-blue-400/15 text-blue-300',
                     ].join(' ')}
                   >
                     {p.kind.toUpperCase()}
@@ -111,7 +111,7 @@ export function ProgramList({
       {data && (
         <>
           <div className="mt-3 flex items-center justify-between gap-2 px-1 text-[10px]">
-            <span className="flex items-center gap-1.5 text-emerald-300/90">
+            <span className="flex items-center gap-1.5 text-amber-300/90">
               <CheckCircle2 className="h-3 w-3" />
               Pipeline completed
             </span>

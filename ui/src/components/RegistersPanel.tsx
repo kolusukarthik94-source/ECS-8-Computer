@@ -6,10 +6,10 @@ interface Props {
 }
 
 const REG_BARS = [
-  'linear-gradient(90deg, #22d3ee, #38bdf8)',
-  'linear-gradient(90deg, #34d399, #a3e635)',
+  'linear-gradient(90deg, #5b7cfa, #38bdf8)',
+  'linear-gradient(90deg, #e3bf7a, #fbbf24)',
   'linear-gradient(90deg, #a78bfa, #e879f9)',
-  'linear-gradient(90deg, #fbbf24, #fb7185)',
+  'linear-gradient(90deg, #fb923c, #fb7185)',
 ]
 
 export function RegistersPanel({ regs, previous }: Props) {
@@ -29,7 +29,7 @@ export function RegistersPanel({ regs, previous }: Props) {
               className={[
                 'reg-card rounded-xl border p-2.5',
                 changed
-                  ? 'border-emerald-400/60 bg-emerald-400/[0.08] shadow-[0_0_24px_-10px_rgba(52,211,153,0.9)]'
+                  ? 'border-amber-400/60 bg-amber-400/[0.08] shadow-[0_0_24px_-10px_rgba(227,191,122,0.9)]'
                   : 'border-white/[0.07] bg-white/[0.02]',
               ].join(' ')}
             >
@@ -43,7 +43,7 @@ export function RegistersPanel({ regs, previous }: Props) {
               >
                 {value}
               </div>
-              <div className="mt-1 font-mono text-[10px] tabular text-cyan-300/90">0x{hex(value)}</div>
+              <div className="mt-1 font-mono text-[10px] tabular text-blue-300/90">0x{hex(value)}</div>
               <div className="reg-bar mt-2">
                 <div style={{ width: `${(value / 255) * 100}%`, background: REG_BARS[i] }} />
               </div>

@@ -14,10 +14,8 @@
   --line-strong: rgba(255, 255, 255, 0.16);
   --text: #e6edf3;
   --muted: #8b949e;
-  --cyan: #22d3ee;
-  --sky: #38bdf8;
-  --emerald: #34d399;
-  --lime: #a3e635;
+  --blue: #5b7cfa;
+  --gold: #e3bf7a;
   --violet: #a78bfa;
   --fuchsia: #e879f9;
   --amber: #fbbf24;
@@ -352,7 +350,7 @@ body {
   position: absolute;
   inset: -4px;
   border-radius: 999px;
-  border: 1px solid rgba(52, 211, 153, 0.7);
+  border: 1px solid rgba(227, 191, 122, 0.7);
   animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
@@ -457,7 +455,7 @@ body {
 }
 
 .reg-value.is-changed {
-  background: linear-gradient(180deg, #d1fae5 10%, #34d399 80%);
+  background: linear-gradient(180deg, #fdf3dc 10%, #e3bf7a 80%);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -537,10 +535,10 @@ body {
 }
 
 .flag-pill.is-on {
-  border-color: rgba(52, 211, 153, 0.5);
-  background: rgba(52, 211, 153, 0.1);
-  color: #6ee7b7;
-  box-shadow: 0 0 16px -6px rgba(52, 211, 153, 0.85);
+  border-color: rgba(227, 191, 122, 0.5);
+  background: rgba(227, 191, 122, 0.1);
+  color: #fcd34d;
+  box-shadow: 0 0 16px -6px rgba(227, 191, 122, 0.85);
 }
 
 .flag-dot {
@@ -551,8 +549,8 @@ body {
 }
 
 .flag-pill.is-on .flag-dot {
-  background: #34d399;
-  box-shadow: 0 0 8px rgba(52, 211, 153, 0.9);
+  background: #e3bf7a;
+  box-shadow: 0 0 8px rgba(227, 191, 122, 0.9);
   animation: blink 1.6s ease-in-out infinite;
 }
 
@@ -652,28 +650,28 @@ body {
 }
 
 .mem-cell.is-written {
-  border-color: var(--emerald);
+  border-color: var(--gold);
   animation: memPulse 0.9s ease-out;
 }
 
 @keyframes memPulse {
   0% {
     box-shadow:
-      0 0 0 0 rgba(52, 211, 153, 0.95),
-      0 0 22px rgba(52, 211, 153, 0.95);
+      0 0 0 0 rgba(227, 191, 122, 0.95),
+      0 0 22px rgba(227, 191, 122, 0.95);
     transform: scale(1.45);
   }
   100% {
     box-shadow:
-      0 0 0 7px rgba(52, 211, 153, 0),
-      0 0 0 rgba(52, 211, 153, 0);
+      0 0 0 7px rgba(227, 191, 122, 0),
+      0 0 0 rgba(227, 191, 122, 0);
     transform: scale(1);
   }
 }
 
 .mem-cell.is-pc {
   z-index: 2;
-  border-color: rgba(34, 211, 238, 0.9);
+  border-color: rgba(91, 124, 250, 0.9);
   animation: pcGlow 1.8s ease-in-out infinite;
 }
 
@@ -681,13 +679,13 @@ body {
   0%,
   100% {
     box-shadow:
-      0 0 0 2px rgba(34, 211, 238, 0.7),
-      0 0 12px rgba(34, 211, 238, 0.45);
+      0 0 0 2px rgba(91, 124, 250, 0.7),
+      0 0 12px rgba(91, 124, 250, 0.45);
   }
   50% {
     box-shadow:
-      0 0 0 2px rgba(34, 211, 238, 1),
-      0 0 22px rgba(34, 211, 238, 0.85);
+      0 0 0 2px rgba(91, 124, 250, 1),
+      0 0 22px rgba(91, 124, 250, 0.85);
   }
 }
 
@@ -851,7 +849,7 @@ input[type='range']:disabled {
 }
 
 .tok-hex {
-  color: #34d399;
+  color: #e3bf7a;
 }
 
 /* ============================================================

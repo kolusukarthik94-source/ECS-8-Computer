@@ -134,7 +134,7 @@ export function CodeViewer({ sources, activeHexLine }: Props) {
             aria-label="Copy source to clipboard"
             className="btn-ghost flex items-center gap-1.5 rounded-md px-2 py-1 text-[10px] font-medium text-white/50 hover:text-white/85"
           >
-            {copied ? <Check className="h-3 w-3 text-emerald-300" /> : <Copy className="h-3 w-3" />}
+            {copied ? <Check className="h-3 w-3 text-amber-300" /> : <Copy className="h-3 w-3" />}
             {copied ? 'Copied' : 'Copy'}
           </button>
           <span className="font-mono text-[10px] tabular text-white/35">{lines.length} lines</span>

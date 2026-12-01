@@ -3,8 +3,8 @@ import type { ProgramKind } from '../lib/types'
 
 const STAGES = [
   { id: 'vm', label: 'VM', hint: 'Stack language', icon: TerminalSquare, color: 'text-violet-300' },
-  { id: 'asm', label: 'Assembly', hint: '.asm source', icon: Braces, color: 'text-cyan-300' },
-  { id: 'hex', label: 'Machine Code', hint: '.hex bytes', icon: Binary, color: 'text-emerald-300' },
+  { id: 'asm', label: 'Assembly', hint: '.asm source', icon: Braces, color: 'text-blue-300' },
+  { id: 'hex', label: 'Machine Code', hint: '.hex bytes', icon: Binary, color: 'text-amber-300' },
   { id: 'cpu', label: 'ECS-8 CPU', hint: 'Single-cycle', icon: Cpu, color: 'text-amber-300' },
 ] as const
 
@@ -40,7 +40,7 @@ export function PipelineStrip({ kind, ready, cycle, total }: Props) {
                 <div className="truncate text-[10px] text-white/45">{stage.hint}</div>
               </div>
               {active && (
-                <div className="live-dot ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
+                <div className="live-dot ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(227,191,122,0.9)]" />
               )}
             </div>
             {i < STAGES.length - 1 && (

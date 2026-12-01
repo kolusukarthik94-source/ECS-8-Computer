@@ -39,12 +39,12 @@ export function TopBar({ cycle, pc }: Props) {
           className="ml-1 flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] tabular"
           aria-live="polite"
         >
-          <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          <span className="live-dot h-1.5 w-1.5 rounded-full bg-amber-400" />
           <span className="text-white/45">cycle </span>
           <span className="text-blue-300">{cycle}</span>
           <span className="mx-1 text-white/20">·</span>
           <span className="text-white/45">PC </span>
-          <span className="text-emerald-300">0x{pc.toString(16).toUpperCase().padStart(2, '0')}</span>
+          <span className="text-amber-300">0x{pc.toString(16).toUpperCase().padStart(2, '0')}</span>
         </div>
       </div>
     </header>

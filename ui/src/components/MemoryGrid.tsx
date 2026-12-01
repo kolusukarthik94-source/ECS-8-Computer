@@ -120,7 +120,7 @@ export function MemoryGrid({ memory, written, pc }: Props) {
         <div className="flex items-center gap-1.5">
           <span
             className="legend-swatch"
-            style={{ background: 'linear-gradient(120deg, #38bdf8, #34d399, #a78bfa, #fb7185)' }}
+            style={{ background: 'linear-gradient(120deg, #5b7cfa, #e3bf7a, #a78bfa, #fb7185)' }}
           />
           <span className="text-[10px] text-white/55">Program</span>
           <span className="font-mono text-[9px] text-white/35">0x00–0x3F</span>
@@ -137,11 +137,11 @@ export function MemoryGrid({ memory, written, pc }: Props) {
         </div>
         <div className="ml-auto flex items-center gap-3">
           <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-[3px] border border-cyan-300/80 shadow-[0_0_8px_rgba(34,211,238,.8)]" />
+            <span className="h-2.5 w-2.5 rounded-[3px] border border-blue-300/80 shadow-[0_0_8px_rgba(91,124,250,.8)]" />
             <span className="text-[10px] text-white/45">PC</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80 shadow-[0_0_8px_rgba(52,211,153,.8)]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80 shadow-[0_0_8px_rgba(227,191,122,.8)]" />
             <span className="text-[10px] text-white/45">write</span>
           </div>
         </div>
