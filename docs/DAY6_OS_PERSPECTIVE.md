@@ -25,7 +25,7 @@ This mirrors the role of the Jack OS in Nand2Tetris (which provides math, memory
 4. Virtual machine + code generation (Day 5)
 5. "OS" / runtime conventions (this day)
 
-The full pipeline (run_full_stack.py) demonstrates how a high-level idea flows all the way down to the CPU stepping through cycles.
+The full pipeline (scripts/run_full_stack.py) demonstrates how a high-level idea flows all the way down to the CPU stepping through cycles.
 
 ## Why This Matters for the Syllabus
 You can now answer "What is the role of an OS?" with a concrete example from your own code: "In my system the OS is the simulator host + the initialization conventions + the HLT 'syscall' that returns control."

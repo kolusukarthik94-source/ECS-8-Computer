@@ -1,4 +1,4 @@
-# ECS-8 — Full-Stack Computer
+# 🖥️ ECS-8 — Full-Stack Computer
 
 An 8-bit educational computer built end-to-end: a stack VM, a two-pass assembler, and a single-cycle CPU simulator with a live React dashboard.
 
@@ -6,7 +6,9 @@ An 8-bit educational computer built end-to-end: a stack VM, a two-pass assembler
 
 ![ECS-8 dashboard](docs/dashboard.png)
 
-## Highlights
+## ✨ Highlights
+
+What makes this educational computer distinct.
 
 - **Cinematic entry screen** — a typewriter greeting, animated CPU core, and a one-click transition into the live machine.
 - **Complete abstraction stack** — VM → assembly → machine code → CPU datapath.
@@ -15,7 +17,9 @@ An 8-bit educational computer built end-to-end: a stack VM, a two-pass assembler
 - **Assembly playground** — write `.asm` or VM code in the browser and replay it immediately.
 - **Three ways to run** — one-click launcher, web dashboard, or command line.
 
-## Quick start
+## 🚀 Quick start
+
+Three supported ways to launch the computer.
 
 ### One-click (Windows)
 
@@ -48,7 +52,9 @@ python3 src/cpu_simulator.py programs/demo.hex
 streamlit run app.py
 ```
 
-## Architecture
+## 🏗️ Architecture
+
+How source files flow from VM code to the CPU and dashboard.
 
 ```text
 programs/*.vm ──▶ vm_translator.py ──▶ programs/*.asm ──▶ assembler.py ──▶ *.hex
@@ -60,7 +66,9 @@ programs/*.vm ──▶ vm_translator.py ──▶ programs/*.asm ──▶ asse
                                               ui/ (React dashboard)
 ```
 
-## API
+## 🔌 API
+
+Endpoints the dashboard uses to run and inspect programs.
 
 | Endpoint | Purpose |
 | --- | --- |
@@ -70,30 +78,36 @@ programs/*.vm ──▶ vm_translator.py ──▶ programs/*.asm ──▶ asse
 
 Deep-link a program with `?program=fib` (also `demo`, `add_demo`, `prime`). Append `intro=0` to skip the welcome screen.
 
-## Tests
+## 🧪 Tests
+
+Run the API regression suite before making changes.
 
 ```bash
 python3 -m pytest tests/test_server.py -q
 ```
 
-## Layout
+## 🗂️ Layout
+
+Where each part of the project lives.
 
 ```text
 src/          VM translator, assembler, single-cycle CPU
 programs/     demo.asm, add_demo.vm, fib.asm, prime.asm
 tests/        unit and API tests
 scripts/      end-to-end pipeline runners
-docs/         ISA, VM spec, execution trace, report, viva guide
+docs/         ISA, VM spec, execution trace, report, project explained guide
 ui/           React + TypeScript + Tailwind dashboard
 server.py     FastAPI API and static UI host
 app.py        Streamlit UI
 ```
 
-## Documentation
+## 📚 Documentation
+
+Specifications, walkthroughs and reports for deeper study.
 
 - [ISA specification](docs/ISA.md)
 - [VM specification](docs/VM_SPEC.md)
 - [Execution walkthrough](docs/EXECUTION.md)
 - [Project report](docs/REPORT.md)
-- [Viva guide](docs/VIVA_GUIDE.md)
+- [Viva walkthrough](docs/PROJECT_EXPLAINED.md)
 - [Project overview](docs/PROJECT_OVERVIEW.md)

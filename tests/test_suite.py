@@ -18,7 +18,7 @@ from cpu_simulator import CPU
 from assembler import Assembler
 
 def run(cmd):
-    result = subprocess.run(cmd, capture_output=True, text=True, cwd='/home/user')
+    result = subprocess.run(cmd, capture_output=True, text=True, cwd=os.path.join(os.path.dirname(__file__), '..'))
     if result.returncode != 0:
         print("FAILED:", ' '.join(cmd))
         print(result.stderr)
@@ -47,7 +47,7 @@ def test_fib():
 
 def test_add_demo_pipeline():
     print("[test_suite] Full stack add_demo.vm...")
-    assert run(["python3", "run_full_stack.py", "programs/add_demo.vm", "__summary"])
+    assert run(["python3", "scripts/run_full_stack.py", "programs/add_demo.vm", "--summary"])
     # We know from previous runs it produces 10 in R1
     cpu = CPU()
     cpu.load_hex_file("programs/add_demo.hex")

@@ -183,11 +183,11 @@ Two test files:
 
 ---
 
-### Component G: The Pipeline Script (`run_full_stack.py`)
+### Component G: The Pipeline Script (`scripts/run_full_stack.py`)
 
 The "one-command full stack" demo:
 ```
-python3 run_full_stack.py programs/add_demo.vm --summary
+python3 scripts/run_full_stack.py programs/add_demo.vm --summary
 ```
 
 What it does, automatically:
@@ -280,7 +280,7 @@ python3 src/cpu_simulator.py programs/fib.hex 0.4
 python3 src/assembler.py programs/fib.asm programs/fib.hex
 
 # Translate VM → ASM → HEX → execute (the full pipeline):
-python3 run_full_stack.py programs/add_demo.vm --summary
+python3 scripts/run_full_stack.py programs/add_demo.vm --summary
 
 # Run all unit tests:
 python3 tests/test_alu.py
@@ -291,7 +291,7 @@ python3 tests/test_assembler.py
 
 ## 6. The Viva Walkthrough (What to Say)
 
-From your `VIVA_GUIDE.md`, the demo flow is:
+From the viva walkthrough in this guide, the demo flow is:
 
 1. **Open with the headline**: "I built a complete 8-bit computer from Boolean gates up to a stack VM."
 
@@ -306,7 +306,7 @@ From your `VIVA_GUIDE.md`, the demo flow is:
 
 4. **Show Von Neumann**: dump memory, show that addresses 0x00–0x3F hold instructions while 0x40+ holds data — all in one array.
 
-5. **Show the full stack**: run `run_full_stack.py --summary` and narrate the abstraction layers.
+5. **Show the full stack**: run `scripts/run_full_stack.py --summary` and narrate the abstraction layers.
 
 6. **Close**: "Every layer implemented from scratch. The simulator trace is proof."
 

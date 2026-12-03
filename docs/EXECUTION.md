@@ -6,7 +6,7 @@ This file contains every command you need to run your ECS-8 project, what each c
 
 ---
 
-# SECTION 1: SETUP AND VERIFICATION
+## SECTION 1: SETUP AND VERIFICATION
 
 ## Step 1: Verify Python is Installed
 
@@ -33,7 +33,7 @@ If you see a Python version number, your system is ready. If you get an error sa
 
 **Command:**
 ```
-cd C:\Users\chara\Downloads\ECS_Computer_Project
+cd ECS-8-Computer
 ```
 
 **What it does:**
@@ -42,7 +42,7 @@ Changes the current directory to your ECS-8 project folder. All subsequent comma
 **Expected output:**
 The command prompt should change to show:
 ```
-C:\Users\chara\Downloads\ECS_Computer_Project>
+ECS-8-Computer>
 ```
 
 **Explanation:**
@@ -63,23 +63,23 @@ Lists every file in your project folder and all subdirectories. The `/S` flag in
 **Expected output:**
 A list of files like:
 ```
-C:\Users\chara\Downloads\ECS_Computer_Project\run_full_stack.py
-C:\Users\chara\Downloads\ECS_Computer_Project\src\assembler.py
-C:\Users\chara\Downloads\ECS_Computer_Project\src\cpu_simulator.py
-C:\Users\chara\Downloads\ECS_Computer_Project\src\utils.py
-C:\Users\chara\Downloads\ECS_Computer_Project\src\vm_translator.py
-C:\Users\chara\Downloads\ECS_Computer_Project\programs\add_demo.vm
-C:\Users\chara\Downloads\ECS_Computer_Project\programs\fib.asm
-C:\Users\chara\Downloads\ECS_Computer_Project\programs\fib.hex
-C:\Users\chara\Downloads\ECS_Computer_Project\tests\test_alu.py
+scripts/run_full_stack.py
+src/assembler.py
+src/cpu_simulator.py
+src/utils.py
+src/vm_translator.py
+programs/add_demo.vm
+programs/fib.asm
+programs/fib.hex
+tests/test_alu.py
 ```
 
 **Explanation:**
-You should see at least 9 files: 4 in `src\`, 2-3 in `programs\`, 1 in `tests\`, and 1 at the root (`run_full_stack.py`). If any file is missing, you need to create it.
+You should see at least 9 files: 4 in `src\`, 2-3 in `programs\`, 1 in `tests\`, and 1 in `scripts\` (`run_full_stack.py`). If any file is missing, you need to create it.
 
 ---
 
-# SECTION 2: RUNNING THE ALU TESTS
+## SECTION 2: RUNNING THE ALU TESTS
 
 ## Step 4: Run the ALU Unit Tests
 
@@ -139,7 +139,7 @@ The final line "13 passed, 0 failed" proves that every ALU operation works corre
 
 ---
 
-# SECTION 3: ASSEMBLING THE FIBONACCI PROGRAM
+## SECTION 3: ASSEMBLING THE FIBONACCI PROGRAM
 
 ## Step 5: Assemble the Fibonacci Program
 
@@ -196,7 +196,7 @@ Each line represents one 16-bit instruction written as two bytes in little-endia
 
 ---
 
-# SECTION 4: RUNNING THE CPU SIMULATOR
+## SECTION 4: RUNNING THE CPU SIMULATOR
 
 ## Step 7: Run Fibonacci on the CPU Simulator (Fast)
 
@@ -365,13 +365,13 @@ The canonical Fibonacci sequence [0, 1, 1, 2, 3, 5] has been correctly computed 
 
 ---
 
-# SECTION 5: RUNNING THE FULL PIPELINE
+## SECTION 5: RUNNING THE FULL PIPELINE
 
 ## Step 10: Run the Full VM-to-Execution Pipeline
 
 **Command:**
 ```
-python3 run_full_stack.py programs\add_demo.vm --summary
+python3 scripts/run_full_stack.py programs/add_demo.vm --summary
 ```
 
 **What it does:**
@@ -450,7 +450,7 @@ The final value in R1 is 10, which proves that 7 + 3 was computed correctly all 
 
 ---
 
-# SECTION 6: ADDITIONAL UTILITY COMMANDS
+## SECTION 6: ADDITIONAL UTILITY COMMANDS
 
 ## Step 11: View the Generated Assembly File
 
@@ -505,7 +505,7 @@ Each line is one 16-bit instruction in little-endian byte order.
 
 ---
 
-# SECTION 7: RECOMMENDED VIVA DEMO SEQUENCE
+## SECTION 7: RECOMMENDED VIVA DEMO SEQUENCE
 
 Here is the recommended order for demonstrating your project during your viva. Each step builds on the previous one.
 
@@ -534,7 +534,7 @@ Continue narrating as each cycle scrolls past. Point out SW instructions when th
 
 ## Demo Step 4: Show Full Pipeline (1 minute)
 
-**Command:** `python3 run_full_stack.py programs\add_demo.vm --summary`
+**Command:** `python3 scripts/run_full_stack.py programs/add_demo.vm --summary`
 
 **What to say:**
 "This demonstrates the entire computer science abstraction stack in one command. The VM source is translated to assembly, assembled to machine code, and executed on the CPU. R1 equals 10, proving 7 + 3 was computed correctly."
@@ -551,7 +551,7 @@ Be ready to answer questions about:
 
 ---
 
-# SECTION 8: TROUBLESHOOTING
+## SECTION 8: TROUBLESHOOTING
 
 If any command produces an error, here are common issues and fixes:
 
@@ -561,7 +561,7 @@ If any command produces an error, here are common issues and fixes:
 
 ## Error: "No such file or directory"
 
-**Fix:** You are not in the right folder. Use `cd C:\Users\chara\Downloads\ECS_Computer_Project` to navigate to the project folder.
+**Fix:** You are not in the right folder. Use `cd ECS-8-Computer` to navigate to the project folder.
 
 ## Error: "SyntaxError" in any Python file
 
@@ -577,7 +577,7 @@ If any command produces an error, here are common issues and fixes:
 
 ---
 
-# SECTION 9: KEY NUMBERS TO REMEMBER
+## SECTION 9: KEY NUMBERS TO REMEMBER
 
 These are important numbers you should memorize for your viva:
 
@@ -594,14 +594,14 @@ These are important numbers you should memorize for your viva:
 
 ---
 
-# SECTION 10: COMPLETE COMMAND LIST (Quick Reference)
+## SECTION 10: COMPLETE COMMAND LIST (Quick Reference)
 
 Here are all the commands in one place, in the order you should run them:
 
 ```bash
 # Setup verification
 python3 --version
-cd C:\Users\chara\Downloads\ECS_Computer_Project
+cd ECS-8-Computer
 dir /S /B
 
 # ALU tests
@@ -621,7 +621,7 @@ python3 src\cpu_simulator.py programs\fib.hex 0.5
 python3 src\cpu_simulator.py programs\fib.hex 0 | findstr "MEM WRITE"
 
 # Full VM pipeline
-python3 run_full_stack.py programs\add_demo.vm --summary
+python3 scripts/run_full_stack.py programs/add_demo.vm --summary
 
 # View generated files
 type programs\add_demo.asm
