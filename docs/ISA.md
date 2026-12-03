@@ -1,6 +1,7 @@
-# ECS-8 Instruction Set Architecture (ISA) Specification
+# 📐 ECS-8 Instruction Set Architecture (ISA) Specification
 
-## Overview
+## 📘 Overview
+
 The ECS-8 is a simple 8-bit CPU with a 16-bit fixed-length instruction format. It is MIPS-inspired but heavily simplified for educational purposes to cover Boolean algebra, combinational/sequential logic, Von Neumann architecture, machine language, and control flow.
 
 **Key Design Choices (with rationale):**
@@ -15,18 +16,21 @@ The ECS-8 is a simple 8-bit CPU with a 16-bit fixed-length instruction format. I
   - 0x80–0xFF (128-255): Stack / I/O / future expansion (not used in base project).
 - **No interrupts, no privileged mode**: Purely educational.
 
-## Registers
+## 🧮 Registers
+
 - R0, R1, R2, R3 (8-bit each, unsigned by default; signed interpretation for branches when needed).
 - PC: 8-bit Program Counter (byte address, always even in normal execution).
 - No dedicated status register; flags (Zero, Sign) computed on-the-fly in ALU and used for branches.
 
-## Memory
+## 💾 Memory
+
 - 256 bytes (address 0x00 to 0xFF).
 - Byte-addressable.
 - Instructions stored as two consecutive bytes (little-endian for 16-bit value: low byte first).
 - When loading programs, assembler produces a flat byte stream.
 
-## Instruction Format
+## 🧩 Instruction Format
+
 All instructions are 16 bits (2 bytes).
 
 **Bit layout:**
@@ -40,19 +44,21 @@ All instructions are 16 bits (2 bytes).
 - **Rs1 / Rs**: 2 bits (source 1 or base)
 - **Field**: 8 bits. Interpreted differently by instruction type.
 
-### R-Type (ALU register-register)
+### ➕ R-Type (ALU register-register)
+
 Used for ADD, SUB, AND, OR.
 - Rd = result destination
 - Rs1 = first operand
 - Rs2 = second operand (encoded in bits [7:6] of the 8-bit field; upper 6 bits must be 0)
 - Example encoding: bits [7:6] = Rs2, [5:0]=000000
 
-### I-Type (Immediate / Memory / Branch)
+### ⚡ I-Type (Immediate / Memory / Branch)
+
 Used for LDI, LW, SW, BEQ, BGT, JMP, NOT (NOT uses I but ignores some fields).
 - Rd/Rt or Rs1/Rs2 fields as appropriate
 - Imm8 / Offset: signed or unsigned 8-bit value (sign-extend for branches and offsets)
 
-## Instruction Set
+## 📋 Instruction Set
 
 | Opcode (binary) | Mnemonic | Type | Syntax                  | Operation                                                                 | Flags Affected |
 |-----------------|----------|------|-------------------------|---------------------------------------------------------------------------|----------------|
@@ -78,7 +84,8 @@ Used for LDI, LW, SW, BEQ, BGT, JMP, NOT (NOT uses I but ignores some fields).
 - Branch offsets are in **bytes** (not words). Sign-extend the 8-bit offset (treat as signed -128 to +127).
 - All arithmetic wraps around modulo 256 (8-bit).
 
-## Control Signals (for Datapath)
+## 🎛️ Control Signals (for Datapath)
+
 The control unit decodes opcode and produces:
 - RegWrite: 1 for LDI, ALU ops, NOT, LW
 - ALUSrc: 1 for LDI, LW, SW, branches (use imm), 0 for R-type (use rs2)
@@ -91,14 +98,16 @@ The control unit decodes opcode and produces:
 
 In the simulator, these are computed explicitly and printed for educational value.
 
-## ALU Operations & Flags
+## ⚙️ ALU Operations & Flags
+
 ALU always computes result and two flags:
 - Zero (Z): result == 0
 - Sign (S): (result & 0x80) != 0   (MSB set → negative in two's complement)
 
 For SUB: implemented as Rs1 + (~Rs2 + 1) internally, but in Python we use direct subtraction then & 0xFF.
 
-## Example Instruction Encodings (hand-calculated)
+## 🔢 Example Instruction Encodings (hand-calculated)
+
 Assume registers R0=0, R1=1, R2=2, R3=3.
 
 1. `LDI R1, 5`
@@ -116,16 +125,19 @@ Assume registers R0=0, R1=1, R2=2, R3=3.
    - Binary: 1001 01 00 11111100 = 0x94FC
    - Bytes: FC 94
 
-## Assembler Directives / Syntax
+## 🧾 Assembler Directives / Syntax
+
 - Labels: `LOOP:`
 - Comments: `; comment`
 - Numbers: decimal or 0x hex
 - Case insensitive mnemonics and regs (but use uppercase in examples)
 
-## HLT Behavior
+## 🛑 HLT Behavior
+
 The simulator runs until HLT is fetched or a maximum cycle limit. HLT does not write registers or memory.
 
-## Future Extensions (not implemented)
+## 🔭 Future Extensions (not implemented)
+
 - More registers
 - Shift instructions
 - Subroutine call/return (JAL/RET)
